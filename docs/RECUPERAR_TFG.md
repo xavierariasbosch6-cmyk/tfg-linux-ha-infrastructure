@@ -1,6 +1,6 @@
 # Recuperar el TFG original: paso a paso
 
-**Estado: pendiente de exportar.** Este documento es un procedimiento para recuperar archivos reales de las tres máquinas Ubuntu de VMware Workstation. Los archivos históricos todavía **no se han publicado** en este repositorio.
+**Estado de la recuperación.** El repositorio ya incluye [configuraciones y capturas del laboratorio original](ORIGINAL_LAB.md). Este procedimiento queda como referencia para localizar otros archivos históricos, entre ellos las configuraciones de monitorización y el script Bash con su tarea de cron.
 
 ## 1. Comenzar por el balanceador
 
