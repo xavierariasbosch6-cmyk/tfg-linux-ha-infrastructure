@@ -20,13 +20,17 @@ docker compose -f deploy/ha/compose.yaml exec -T client wget -S -O - http://10.2
 
 The VIP is inside the Docker network, so this command works without routing Docker Desktop's internal addresses into the host. Grafana is exposed only on localhost.
 
-**Test the loss of the primary HAProxy and its recovery** (Linux, macOS, or WSL with Docker integration, from the repository root):
+**Test a web backend failure, then primary HAProxy failover and recovery** (Linux, macOS, or WSL with Docker integration, from the repository root):
 
 ```bash
 bash scripts/test_ha.sh
 ```
 
-[Portable demo guide](docs/DEMO_HA.md) also has manual commands for PowerShell, monitoring notes and cleanup. The test stops only the demo's HAProxy service. It checks which load balancer owns the VIP and that the same web address responds before the failure, after takeover, and after return.
+[Portable demo guide](docs/DEMO_HA.md) also has manual commands for PowerShell, monitoring notes and cleanup. The test first stops and restores one demo Nginx backend, then stops and restores the primary demo HAProxy. It checks exclusive VIP ownership and HTTP recovery at the same address.
+
+## Architecture and evidence
+
+[See the architecture diagram, request flow and failure modes](docs/ARCHITECTURE.md). The four roles are **LB1 and LB2** (HAProxy + Keepalived) and **node1 and node2** (Nginx). The floating IP is owned by one load balancer at a time; the active one distributes requests to both web servers.
 
 ## What was implemented and observed
 

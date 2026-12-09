@@ -13,7 +13,7 @@ Blackbox -> VIP:80; Prometheus -> Blackbox; Grafana -> Prometheus
 ## Bring up a private lab
 
 1. Prepare four Ubuntu Server VMs on a private VMware host-only network (the same virtual switch for all four). The lab addresses below are examples; pick an unused subnet and addresses outside the DHCP pool, or reserve them. Keep DHCP/NAT for package download on a separate, non-overlapping network if needed. Enable SSH only on the private network if you need it. Clones must have distinct MAC addresses and DHCP identities; do not copy private keys into the repo.
-2. Use a distinct fixed address per VM. Configure only its **own** address in Netplan; do not set the VIP there. On a lab-only adapter the Netplan settings can be `dhcp4: false` and `addresses: [192.168.56.101/24]` for node1, with the appropriate address and interface on each VM. Preserve your existing management route. Verify with `ip -br -4 addr`; apply network changes from the VMware console with `sudo netplan try`, not across the network being changed.
+2. Use a distinct fixed address per VM. Start with the [Netplan example](../deploy/vmware-ha/netplan.example.yaml) and adapt the interface and address. Configure only its **own** address in Netplan; do not set the VIP there. On a lab-only adapter the Netplan settings can be `dhcp4: false` and `addresses: [192.168.56.101/24]` for node1, with the appropriate address and interface on each VM. Preserve your existing management route. Verify with `ip -br -4 addr`; apply network changes from the VMware console with `sudo netplan try`, not across the network being changed.
 
 | Role | Example addresses |
 | --- | --- |

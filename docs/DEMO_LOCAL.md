@@ -1,5 +1,7 @@
 # Demo reproducible — HAProxy + 2 Nginx (local, 0 EUR cloud)
 
+> Historical single-balancer demo. For the current two-balancer design and working quickstart, open [DEMO_HA.md](DEMO_HA.md).
+
 **Estado:** validado en [GitHub Actions run #1](https://github.com/xavierariasbosch6-cmyk/tfg-linux-ha-infrastructure/actions/runs/39478467333), 20 de octubre de 2026. Docker Compose inicio los tres contenedores, las pruebas comprobaron ambos backends, la caida de node1 y su reincorporacion. Esta implementacion nueva es distinta de las tres VM originales del TFG.
 
 ## Requisitos

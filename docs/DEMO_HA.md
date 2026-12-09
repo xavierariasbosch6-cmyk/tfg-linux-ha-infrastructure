@@ -18,7 +18,9 @@ There are two load balancers, not an extra proxy. Each HAProxy container shares 
 
 Run the [README quickstart](../README.md#try-the-current-architecture-on-your-pc). The demo publishes Grafana on `127.0.0.1:3000` and Prometheus on `127.0.0.1:9090`. The client container reaches the VIP without adding routes to Windows or macOS. Initial images/build packages require Internet access; no cloud account is used.
 
-For an automated test, run `bash scripts/test_ha.sh` from the repository root. For a manual test from PowerShell or another terminal:
+For an automated test, run `bash scripts/test_ha.sh` from the repository root. The script first stops one Nginx backend, waits for three consecutive good responses from the other, and restores it; then it tests the two HAProxy instances. Both backends have fixed demo-network addresses so HAProxy sees the same targets after a stop/start.
+
+For a manual two-balancer test from PowerShell or another terminal:
 
 ```text
 docker compose -f deploy/ha/compose.yaml exec -T lb1 ip -br -4 addr show eth0

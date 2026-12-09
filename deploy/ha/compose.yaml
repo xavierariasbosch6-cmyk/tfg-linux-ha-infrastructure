@@ -5,14 +5,18 @@ services:
     volumes:
       - ../local/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ../local/node1/index.html:/usr/share/nginx/html/index.html:ro
-    networks: [lab]
+    networks:
+      lab:
+        ipv4_address: 10.201.47.101
 
   node2:
     image: nginx:stable-alpine
     volumes:
       - ../local/nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ../local/node2/index.html:/usr/share/nginx/html/index.html:ro
-    networks: [lab]
+    networks:
+      lab:
+        ipv4_address: 10.201.47.102
 
   lb1:
     build:

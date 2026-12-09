@@ -20,7 +20,7 @@ These are byte-for-byte copies of selected files recovered from the three local 
 | Node 1 | [Netplan](../configs/original/node1/netplan.yaml), [test response](../configs/original/node1/index.html) |
 | Node 2 | [Netplan](../configs/original/node2/netplan.yaml), [test response](../configs/original/node2/index.html) |
 
-The disks also contained the same [cloud-init Netplan file](../configs/original/cloud-init-netplan.yaml) on all three VMs. It sets DHCP on `ens33`, whereas the installer file specifies a static address on that interface. These files are historical evidence. The [Compose demo](DEMO_LOCAL.md) is the runnable entry point for a new environment.
+The disks also contained the same [cloud-init Netplan file](../configs/original/cloud-init-netplan.yaml) on all three VMs. It sets DHCP on `ens33`, whereas the installer file specifies a static address on that interface. These files are historical evidence. The [two-balancer quickstart](DEMO_HA.md) is the runnable entry point for the current project.
 
 ## HTTP routing validation
 
@@ -39,3 +39,5 @@ Prometheus and Node Exporter collected server metrics, with Grafana available fo
 *Original report, figure 14.*
 
 The architecture gives the web tier two backends. The single HAProxy instance remains a single point of failure.
+
+For the current design and its verified failover, see [the four-VM extension](VMWARE_HA.md).
