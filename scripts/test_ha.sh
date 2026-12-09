@@ -16,15 +16,19 @@ trap restore EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-owns_vip() {
-  "${compose[@]}" exec -T "$1" ip -o -4 addr show dev eth0 |
-    awk -v vip="$vip/24" '$4 == vip {found=1} END {exit !found}'
+addresses() {
+  "${compose[@]}" exec -T "$1" ip -o -4 addr show dev eth0
+}
+
+has_vip() {
+  awk -v vip="$vip/24" '$4 == vip {found=1} END {exit !found}'
 }
 
 wait_for_owner() {
-  local winner=$1 other=$2 i
+  local winner=$1 other=$2 i winner_addresses other_addresses
   for ((i=0; i<30; i++)); do
-    if owns_vip "$winner" && ! owns_vip "$other"; then
+    if winner_addresses=$(addresses "$winner") && other_addresses=$(addresses "$other") &&
+       has_vip <<< "$winner_addresses" && ! has_vip <<< "$other_addresses"; then
       printf '%s owns %s; %s does not\n' "$winner" "$vip" "$other"
       return 0
     fi
