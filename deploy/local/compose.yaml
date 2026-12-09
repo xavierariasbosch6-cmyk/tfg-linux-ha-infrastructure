@@ -56,6 +56,40 @@ services:
       timeout: 3s
       retries: 3
 
+  blackbox:
+    profiles: [monitoring]
+    image: quay.io/prometheus/blackbox-exporter:v0.30.0
+    command: ["--config.file=/config/blackbox.yml"]
+    volumes:
+      - ../../monitoring/blackbox.yml:/config/blackbox.yml:ro
+    networks: [internal]
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.16.0
+    volumes:
+      - ../../monitoring/prometheus-local.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [internal]
+
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:13.4.0
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ../../monitoring/grafana/datasources/prometheus.yml:/etc/grafana/provisioning/datasources/tfg.yml:ro
+      - ../../monitoring/grafana/dashboards/provider.yml:/etc/grafana/provisioning/dashboards/tfg.yml:ro
+      - ../../monitoring/grafana/dashboards/http.json:/etc/grafana/tfg-dashboards/http.json:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [internal]
+
 networks:
   internal:
     driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

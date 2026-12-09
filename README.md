@@ -9,6 +9,8 @@ I built a three-VM Ubuntu Server lab with two Nginx web nodes and an HAProxy loa
 | [Original lab and evidence](docs/ORIGINAL_LAB.md) | Architecture diagram and actual captures of HTTP round-robin routing and scheduled service checks |
 | [Docker Compose demo](docs/DEMO_LOCAL.md) | Two Nginx backends and HAProxy in a local demo you can run |
 | [Recorded test results](docs/TEST_RESULTS.md) | Routing, backend failure and recovery checks from the later Compose demo |
+| [Four-VM failover lab](docs/VMWARE_HA.md) | HAProxy, Keepalived, example configurations and verified failover/failback |
+| [Run the monitoring stack](docs/MONITORING.md) | Blackbox probes, Prometheus history and a provisioned Grafana dashboard |
 
 ## What I built and verified
 
@@ -17,7 +19,7 @@ I built a three-VM Ubuntu Server lab with two Nginx web nodes and an HAProxy loa
 - Deployed Nginx in Docker and verified that traffic still reached the services through HAProxy.
 - Set up Prometheus, Node Exporter and Grafana. Scheduled a Bash script with cron to log service and container status.
 
-The lab had one HAProxy instance. Two backends provided redundancy for the web tier, with the load balancer remaining a single point of failure.
+The original lab had one HAProxy instance. The later four-VM extension adds a second HAProxy and a Keepalived virtual IP. A Windows client verified HTTP before and after the VIP changed owners. A monitored run captured a failed probe and subsequent recovery; the outage duration was not measured.
 
 ## Run the Docker Compose demo
 
@@ -45,6 +47,14 @@ docker compose -f deploy/local/compose.yaml down --remove-orphans
 
 See [real test results from the Ubuntu Node2 VM](docs/TEST_RESULTS.md), plus the [complete demo and test instructions](docs/DEMO_LOCAL.md) and [implementation sources](deploy/local/). **This milestone validates backend availability only; HAProxy and the local host still remain single points of failure.**
 
+## Add monitoring to the local demo
+
+```bash
+docker compose -f deploy/local/compose.yaml --profile monitoring up -d --wait
+```
+
+Open Grafana at **http://127.0.0.1:3000**. [The monitoring guide](docs/MONITORING.md) explains the provisioned dashboard, login, how to verify the metrics and how to point a separate monitoring stack at the four-VM lab.
+
 ## Further reading
 
 - [Engineering roadmap](docs/ROADMAP.md)
@@ -53,6 +63,6 @@ See [real test results from the Ubuntu Node2 VM](docs/TEST_RESULTS.md), plus the
 
 ## Resumen en español
 
-Trabajo de Fin de Grado de Ingeniería Informática de la UOC. El laboratorio reúne tres máquinas Ubuntu Server, dos nodos web con Nginx, un balanceador HAProxy, monitorización con Prometheus y Grafana y comprobaciones programadas con Bash y cron. [Ver capturas originales](docs/ORIGINAL_LAB.md) o [probar la demo posterior con Docker Compose](docs/DEMO_LOCAL.md).
+Trabajo de Fin de Grado de Ingeniería Informática de la UOC. El laboratorio reúne tres máquinas Ubuntu Server, dos nodos web con Nginx, un balanceador HAProxy, monitorización con Prometheus y Grafana y comprobaciones programadas con Bash y cron. [Ver capturas originales](docs/ORIGINAL_LAB.md) o [probar la demo posterior con Docker Compose](docs/DEMO_LOCAL.md). La ampliación posterior incorpora [conmutación entre dos balanceadores con Keepalived](docs/VMWARE_HA.md) y [monitorización HTTP con Grafana](docs/MONITORING.md).
 
 **Author** · [Xavier Arias Bosch](https://github.com/xavierariasbosch6-cmyk)

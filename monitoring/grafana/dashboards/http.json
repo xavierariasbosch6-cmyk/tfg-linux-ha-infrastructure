@@ -1,0 +1,121 @@
+{
+  "uid": "tfg-http-monitoring",
+  "title": "TFG - HTTP monitoring",
+  "tags": [
+    "tfg",
+    "blackbox"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP availability (last 20 s)",
+      "description": "0 means at least one probe failed in this 20-second window. A gap means no samples. Window width is not downtime.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "tfg-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "min_over_time(probe_success{job=\"vip-http\"}[20s])",
+          "legendFormat": "HTTP availability (last 20 s)",
+          "range": true,
+          "interval": "4s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "tfg-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "max": 1.1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP probe duration (ms)",
+      "description": "End-to-end duration as seen by Blackbox, not the duration of a service outage.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "tfg-prometheus"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "editorMode": "code",
+          "expr": "probe_duration_seconds{job=\"vip-http\"} * 1000",
+          "legendFormat": "HTTP probe duration (ms)",
+          "range": true,
+          "interval": "4s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "tfg-prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    }
+  ]
+}

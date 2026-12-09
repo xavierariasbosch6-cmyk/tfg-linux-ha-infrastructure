@@ -2,7 +2,7 @@
 
 > **Cloud-cost restriction adopted 20 October 2026:** **0 EUR.** No paid resources, no credit-dependent AWS deployments and no automatic paid-plan upgrades. Optional deployment may use **Oracle Cloud Always Free only after eligibility and quotas are verified**. See [strict zero-cost policy](CLOUD_0_EUR.md). The AWS infrastructure architecture below is a **deferred educational design**, not an authorized deployment.
 
-> **Status: IN PROGRESS.** Milestone 1's Compose deployment and smoke tests passed in GitHub Actions on 20 October 2026. This document describes the evolution of the June 2026 UOC Final Degree Project. It is a plan, not evidence of implementation. See [README](../README.md) for the validated original lab. Do not interpret the targets or commands below as currently available features.
+> **Status: IN PROGRESS.** Milestone 1's Compose deployment and smoke tests passed in GitHub Actions on 20 October 2026. This document distinguishes validated implementations from planned work. See the [README](../README.md) for runnable entry points and the [four-VM test evidence](VMWARE_HA.md).
 
 ## Outcome
 
@@ -15,7 +15,7 @@ Turn the completed three-VM academic lab into a **reproducible, observable, faul
 - An **optional, cost-controlled** cloud environment remains available independently of the author's desktop and demonstrates cloud-native availability design.
 - Test evidence includes commands, success/failure criteria, collected output, and measured recovery times, not merely screenshots of dashboards.
 
-## Baseline — original TFG (COMPLETED IN JUNE 2026, SOURCE IMPORT PENDING)
+## Baseline — original TFG (COMPLETED IN JUNE 2026, SELECTED SOURCES PUBLISHED)
 
 - Three Ubuntu Server VMs in VMware Workstation: `node1` (`192.168.19.128`), `node2` (`192.168.19.129`), and `lb` (`192.168.19.130`).
 - Nginx services on both web nodes; HAProxy HTTP round-robin load balancing.
@@ -43,7 +43,9 @@ Suggested deliverables:
 
 **Acceptance test:** From a fresh checkout, bring up the stack; demonstrate successful responses through HAProxy from both backends; stop one backend and verify requests continue via the healthy one; recover it; destroy the demo and leave no stray resources.
 
-## Milestone 2 — Load-balancer failover in VMware (PLANNED)
+## Milestone 2 — Load-balancer failover in VMware (SERVICE FAILOVER VERIFIED)
+
+[December 2026 results and example configurations](VMWARE_HA.md) show VIP movement to LB2 after stopping HAProxy on LB1, successful HTTP requests from Windows, and failback after recovery. Physical-host failure, split brain and precise recovery timing remain untested.
 
 **Goal:** Remove the single HAProxy failure point in a Linux networking lab.
 
@@ -85,7 +87,9 @@ Cloud HA should use **cloud-native networking**, not assume the local VRRP/VIP d
 
 **Acceptance test:** With cloud resources live, stopping one application backend does not make the endpoint unavailable; logs and monitoring corroborate routing decisions. A physical failure of the author's home desktop must not affect the independently hosted cloud endpoint. Destroying the cloud stack leaves no billable resources for the test environment.
 
-## Milestone 5 — Observability and incident response (PLANNED)
+## Milestone 5 — Observability and incident response (HTTP MONITORING IMPLEMENTED)
+
+[Monitoring quickstart and dashboard](MONITORING.md): Blackbox probes, Prometheus samples, and Grafana panels for availability and duration. In the VMware lab a monitored failover recorded at least one failed probe and subsequent recovery. Alert rules and precise outage measurement remain future work.
 
 - Prometheus targets and exporters, Grafana dashboards, and actionable alert rules with a documented scope.
 - Health checks and structured HTTP/status metrics; runbooks for outage diagnosis and restoration.
