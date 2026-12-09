@@ -1,0 +1,52 @@
+name: Two-balancer integration
+on:
+  push:
+    paths:
+      - "deploy/ha/**"
+      - "deploy/local/**"
+      - "monitoring/**"
+      - "scripts/test_ha.sh"
+      - ".github/workflows/two-balancer.yml"
+  pull_request:
+    paths:
+      - "deploy/ha/**"
+      - "deploy/local/**"
+      - "monitoring/**"
+      - "scripts/test_ha.sh"
+      - ".github/workflows/two-balancer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-ha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose and start demo
+        run: |
+          docker compose -f deploy/ha/compose.yaml config --quiet
+          docker compose -f deploy/ha/compose.yaml up -d --build --wait --wait-timeout 120
+      - name: Validate failover and failback
+        run: bash scripts/test_ha.sh
+      - name: Verify the HTTP probe and provisioned dashboard
+        run: |
+          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:3000/api/health
+          for i in {1..15}; do
+            if curl -fsS 'http://127.0.0.1:9090/api/v1/query?query=probe_success' |
+              python3 -c 'import json,sys; v=json.load(sys.stdin)["data"]["result"]; sys.exit(not any(x["metric"].get("job") == "vip-http" and x["value"][1] == "1" for x in v))'; then
+              break
+            fi
+            test "$i" -lt 15 || exit 1
+            sleep 2
+          done
+          curl -fsS -u admin:admin http://127.0.0.1:3000/api/dashboards/uid/tfg-http-monitoring |
+            python3 -c 'import json,sys; d=json.load(sys.stdin)["dashboard"]; assert len(d["panels"]) == 2'
+      - name: Print logs on failure
+        if: failure()
+        run: docker compose -f deploy/ha/compose.yaml logs --no-color
+      - name: Clean up
+        if: always()
+        run: docker compose -f deploy/ha/compose.yaml down -v

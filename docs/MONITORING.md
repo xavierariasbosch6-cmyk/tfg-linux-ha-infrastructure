@@ -2,7 +2,11 @@
 
 Blackbox sends an HTTP request to the service. Prometheus stores the result, and Grafana plots availability and probe duration. The Compose files use pinned image versions, named data volumes and local-only host ports.
 
-## Start the monitored Docker demo
+## Current full demo
+
+The [two-balancer quickstart](DEMO_HA.md) already starts this monitoring stack and targets the floating IP. The options below are for the smaller historical demo or for monitoring the VMware lab separately.
+
+## Start the historical monitored Docker demo
 
 From the repository root, with Docker and Compose V2:
 

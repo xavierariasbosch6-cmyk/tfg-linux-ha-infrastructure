@@ -35,3 +35,17 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
+
+# Virtual-machine disks, exports, snapshots and captured packets
+*.vmdk
+*.vmx
+*.vmxf
+*.vmem
+*.vmsn
+*.vmsd
+*.vdi
+*.qcow2
+*.ova
+*.ovf
+*.pcap
+*.pcapng
